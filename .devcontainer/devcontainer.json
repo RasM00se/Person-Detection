@@ -1,0 +1,61 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+{
+	"name": "ltu2026-speck",
+
+	"image": "nvcr.io/nvidia/pytorch:26.02-py3",
+
+	"runArgs": [
+    	"--security-opt=label=disable",
+		"--device=nvidia.com/gpu=all",
+		"--ipc=host"
+  	],
+
+	"containerEnv": {
+		// Runtime dir required by wayland mountpoint
+		"XDG_RUNTIME_DIR": "/tmp"
+	},
+
+	"mounts": [
+		// Wayland mounts
+		{"source": "${localEnv:XDG_RUNTIME_DIR}/${localEnv:WAYLAND_DISPLAY}", "target": "/tmp/${localEnv:WAYLAND_DISPLAY}", "type": "bind"},
+
+		// X11 mounts
+		{"source": "/tmp/.X11-unix", "target": "/tmp/.X11-unix", "type": "bind"},
+		{"source": "${localEnv:XAUTHORITY}", "target": "/root/.XAuthority", "type": "bind"},
+
+		// Data mount - would be awesome if this could be set by environment variable or something as well
+		{"source": "/mnt/data1/EventDatasets/PEDRo", "target": "/data/PEDRo", "type": "bind"}
+	],
+
+	"remoteEnv": {
+		// Wayland
+		"WAYLAND_DISPLAY": "${localEnv:WAYLAND_DISPLAY}",
+
+		// X11
+		"XAUTHORITY": "/root/.XAuthority",
+		"DISPLAY": "${localEnv:DISPLAY}"
+	},
+
+	// Features to add to the dev container. More info: https://containers.dev/features.
+	// "features": {},
+
+	// Use 'forwardPorts' to make a list of ports inside the container available locally.
+	// "forwardPorts": [],
+
+	// Use 'postCreateCommand' to run commands after the container is created.
+	// Remove container gitconfig to allow vscode to insert local users
+	"postCreateCommand": "./.devcontainer/postCreateCommand.sh",
+
+	// Configure tool-specific properties.
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-python.python",
+				"ms-toolsai.jupyter"
+			]
+		}
+	}
+
+	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
+	// "remoteUser": "root"
+}
