@@ -1,0 +1,33 @@
+// Windows variant of ../devcontainer.json, for Docker Desktop (WSL2 backend) and an NVIDIA GPU.
+// Differences from the original:
+//  - GPU passed with --gpus=all (Docker Desktop syntax) instead of Podman's --device=nvidia.com/gpu=all
+//  - Wayland/X11 mounts removed (Linux desktop only; they make the container fail to start on Windows)
+//  - Data mount points at a local Windows folder; change "source" to where your PEDRo copy is
+{
+	"name": "ltu2026-speck (Windows)",
+
+	"image": "nvcr.io/nvidia/pytorch:26.02-py3",
+
+	"runArgs": [
+		"--gpus=all",
+		"--ipc=host"
+	],
+
+	"mounts": [
+		// PEDRo must contain numpy/ and xml/. It appears inside the container as /data/PEDRo,
+		// which is what pedro_save_to = '/data/' in the notebooks resolves to.
+		{"source": "C:/Data/PEDRo", "target": "/data/PEDRo", "type": "bind"}
+	],
+
+	// Runs once when the container is created. Path is relative to the repo root.
+	"postCreateCommand": "bash .devcontainer/postCreateCommand.sh",
+
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-python.python",
+				"ms-toolsai.jupyter"
+			]
+		}
+	}
+}
