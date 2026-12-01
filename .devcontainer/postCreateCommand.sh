@@ -1,8 +1,9 @@
 #!/usr/bin/bash
 
 # Graphics packages 
-#apt-get update -y \
-#    && apt-get install -y libxcb1 libgl1 libglu1-mesa
+# Required: samna (imported by sinabs.backend.dynapcnn) loads samnagui, which needs libGLU
+apt-get update -y \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y libxcb1 libgl1 libglu1-mesa
 
 # Remove .gitconfig installed by the PyTorch container, which blocks the .gitconfig installed by vscode
 rm /root/.gitconfig
