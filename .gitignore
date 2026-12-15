@@ -5,3 +5,4 @@ __pycache__
 mlflow.db
 mlruns/
 best_model.pth
+best.pt
